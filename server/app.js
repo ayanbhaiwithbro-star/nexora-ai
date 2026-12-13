@@ -134,11 +134,9 @@ export function createApp({ dev = false, vite } = {}) {
     app.use(async (req, res, next) => {
       if (req.method !== 'GET') return next();
       try {
-        const template = await vite.transformIndexHtml(
-          req.originalUrl,
-          await vite.transformIndexHtml ? await readIndexHtml(vite) : '',
-        );
-        res.status(200).set({ 'content-type': 'text/html' }).end(template);
+        const template = await readIndexHtml();
+        const html = await vite.transformIndexHtml(req.originalUrl, template);
+        res.status(200).set({ 'content-type': 'text/html' }).end(html);
       } catch (error) {
         next(error);
       }
@@ -162,7 +160,7 @@ export function createApp({ dev = false, vite } = {}) {
   return app;
 }
 
-async function readIndexHtml(vite) {
+async function readIndexHtml() {
   const fs = await import('node:fs/promises');
   return fs.readFile(path.join(rootDir, 'client', 'index.html'), 'utf8');
 }
