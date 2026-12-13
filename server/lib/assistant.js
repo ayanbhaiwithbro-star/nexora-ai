@@ -23,7 +23,10 @@ const INTENT_RULES = [
   { intent: 'thanks', patterns: [/\b(thanks|thank you|cheers|appreciate)\b/i] },
   { intent: 'capabilities', patterns: [/\b(what can you do|capabilities|help me|how do you work|who are you)\b/i] },
   { intent: 'status', patterns: [/\b(status|briefing|report|system|diagnostics|health|uptime)\b/i] },
-  { intent: 'news', patterns: [/\b(news|headlines|feed|latest|what'?s happening|trending)\b/i] },
+  {
+    intent: 'news',
+    patterns: [/\b(news|headlines|feed|latest|trending)\b/i, /what(?:'?s| is| are)? (?:happening|going on|new)\b/i, /\bright now\b/i],
+  },
   { intent: 'ideas', patterns: [/\b(idea|ideas|brainstorm|invent|concept|opportunit)/i] },
   { intent: 'image', patterns: [/\b(image|picture|art|artwork|visual|render|poster)\b/i] },
   { intent: 'motion', patterns: [/\b(video|motion|animation|clip|reel|trailer)\b/i] },

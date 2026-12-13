@@ -65,8 +65,8 @@ function makeNoiseGrid(rng, size) {
 }
 
 function sampleGrid(grid, size, x, y) {
-  const fx = x * (size - 1);
-  const fy = y * (size - 1);
+  const fx = clamp(x, 0, 1) * (size - 1);
+  const fy = clamp(y, 0, 1) * (size - 1);
   const x0 = Math.floor(fx);
   const y0 = Math.floor(fy);
   const x1 = Math.min(size - 1, x0 + 1);
@@ -190,9 +190,9 @@ function renderNebula(data, width, height, stops, rng, detail) {
 
 function renderCircuit(data, width, height, stops, rng, detail) {
   paintBackground(data, width, height, stops, 'diagonal');
-  const bright = hexToRgb(stops[stops.length - 1]);
-  const mid = hexToRgb(stops[stops.length - 2]);
-  const accent = hexToRgb(stops[3] || stops[stops.length - 2]);
+  const bright = stops[stops.length - 1];
+  const mid = stops[stops.length - 2];
+  const accent = stops[3] || stops[stops.length - 2];
   const pathCount = Math.round(14 + detail * 30);
   const step = Math.max(10, Math.round(Math.min(width, height) / 26));
 
@@ -245,7 +245,7 @@ function renderBloom(data, width, height, stops, rng, detail) {
     }
   }
 
-  const core = hexToRgb(stops[stops.length - 1]);
+  const core = stops[stops.length - 1];
   for (let i = 0; i < 40; i += 1) {
     const angle = rng() * Math.PI * 2;
     const distance = rng() * scale * 0.42;
@@ -264,8 +264,8 @@ function renderBloom(data, width, height, stops, rng, detail) {
 
 function renderGrid(data, width, height, stops, rng, detail) {
   paintBackground(data, width, height, stops, 'diagonal');
-  const line = hexToRgb(stops[stops.length - 1]);
-  const accent = hexToRgb(stops[3] || stops[stops.length - 2]);
+  const line = stops[stops.length - 1];
+  const accent = stops[3] || stops[stops.length - 2];
   const horizon = height * 0.42;
   const columns = 18 + Math.round(detail * 14);
 

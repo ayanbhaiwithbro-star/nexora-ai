@@ -34,8 +34,8 @@ export function particlePosition(particle, t, scene = 'orbital') {
     const travel = ((particle.orbit + t * particle.speed * 0.35) % 1);
     const angle = particle.angle + t * 0.06;
     return {
-      x: 0.5 + Math.cos(angle) * travel * 0.72,
-      y: 0.5 + Math.sin(angle) * travel * 0.72,
+      x: clamp(0.5 + Math.cos(angle) * travel * 0.72, 0, 1),
+      y: clamp(0.5 + Math.sin(angle) * travel * 0.72, 0, 1),
       scale: 0.15 + travel * 1.4,
       trail: travel * 0.16,
     };
@@ -44,8 +44,8 @@ export function particlePosition(particle, t, scene = 'orbital') {
   if (scene === 'pulse') {
     const wave = Math.sin(t * 1.6 + particle.angle * 3) * 0.06;
     return {
-      x: 0.5 + Math.cos(particle.angle) * (particle.orbit + wave),
-      y: 0.5 + Math.sin(particle.angle) * (particle.orbit + wave) * 0.82,
+      x: clamp(0.5 + Math.cos(particle.angle) * (particle.orbit + wave), 0, 1),
+      y: clamp(0.5 + Math.sin(particle.angle) * (particle.orbit + wave) * 0.82, 0, 1),
       scale: 0.4 + particle.depth * 0.9,
       trail: 0,
     };
@@ -54,8 +54,8 @@ export function particlePosition(particle, t, scene = 'orbital') {
   const angle = particle.angle + t * particle.speed;
   const orbit = particle.orbit * (0.82 + 0.18 * Math.sin(t * 0.9 + particle.angle));
   return {
-    x: 0.5 + Math.cos(angle) * orbit,
-    y: 0.5 + Math.sin(angle) * orbit * 0.92,
+    x: clamp(0.5 + Math.cos(angle) * orbit, 0, 1),
+    y: clamp(0.5 + Math.sin(angle) * orbit * 0.92, 0, 1),
     scale: 0.35 + particle.depth * 1.1,
     trail: 0.05 + particle.depth * 0.12,
   };
